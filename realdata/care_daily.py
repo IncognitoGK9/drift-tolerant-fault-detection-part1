@@ -1,5 +1,5 @@
 import numpy as np, glob, json, os, pandas as pd
-OUT=os.path.expanduser("~/mnt/TWA_data/Claude outputs/p3a_care_daily"); rows=[]
+OUT=os.path.join(os.environ.get("TWA_DATA", os.path.expanduser("~/TWA_data")), "care_daily"); rows=[]
 for farm in ["A","B","C"]:
     for f in sorted(glob.glob(f"{farm}/*.npz")):
         z=np.load(f,allow_pickle=True); m=json.loads(str(z["meta"]))

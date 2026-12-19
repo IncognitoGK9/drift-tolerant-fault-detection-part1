@@ -87,7 +87,7 @@ def run_stream(name, y, kind, F, R, x_thr, nF):
                                      w=w, a=a, r=r, pred_eff=kst(r - np.sqrt(r * a)) if r > 0 else np.nan, pred_margin=kst(r - a) if r > 0 else np.nan))
     return rows, dict(stream=name, kind=kind, n=T, ntrain=n, s=s, phi=phi, rho_m=rm, rho_p=rp, w=w)
 if __name__ == "__main__":
-    U = "/mnt/user-data/uploads/TWA_data"; files = [(f, "pv") for f in sorted(glob.glob(U + "/prepared/daily/*.csv"))] + [(f, "wind") for f in sorted(glob.glob(U + "/Claude outputs/p3a_care_daily/*.csv"))]
+    U = os.environ.get("TWA_DATA", os.path.expanduser("~/TWA_data")); files = [(f, "pv") for f in sorted(glob.glob(U + "/prepared/daily/*.csv"))] + [(f, "wind") for f in sorted(glob.glob(U + "/care_daily/*.csv"))]
     lim = int(os.environ.get("LIMIT", "0")) or len(files); out = []; meta = []; t0 = time.time()
     cache = {}
     for f, kind in files[:lim]:

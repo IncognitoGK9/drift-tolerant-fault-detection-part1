@@ -95,7 +95,7 @@ The real-data scripts use public data that are **not redistributed here** (they 
 | NREL PVDAQ | system 2107, 23 inverters | https://openei.org/wiki/PVDAQ |
 | CARE wind-turbine data set (Gück et al., 2024) | 50 normal-labelled turbines, farms A–C | see the paper's references |
 
-`real_test.py` expects one daily CSV per PV stream with columns `perf_index` (daily performance index) and `flag_bad_irradiance`; set `U = ...` at the bottom of the script to the folder holding them. `care_daily.py` builds the wind indices; set `OUT = ...` at its top. Per stream, the first 60% is the training block (noise scale, autocorrelation and drift envelope are estimated there and frozen) and the last 40% is the deployment block where faults of rate `r = k·w` are injected.
+`real_test.py` expects one daily CSV per PV stream with columns `perf_index` (daily performance index) and `flag_bad_irradiance`; both scripts read the data folder from the environment variable `TWA_DATA` (default `~/TWA_data`): PV streams in `TWA_DATA/prepared/daily/`, and `care_daily.py` writes the wind indices to `TWA_DATA/care_daily/`, where `real_test.py` reads them. Per stream, the first 60% is the training block (noise scale, autocorrelation and drift envelope are estimated there and frozen) and the last 40% is the deployment block where faults of rate `r = k·w` are injected.
 
 ## 6. Requirements
 
