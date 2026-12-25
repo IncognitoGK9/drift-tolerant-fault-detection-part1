@@ -1,0 +1,5 @@
+r/w = 1.05: efficiency 0.8421, delay loss 12.1 %
+r/w = 1.1: efficiency 0.9544, delay loss 3.2 %
+r/w = 1.25: efficiency 1.0000, delay loss 0.0 %
+r/w = 1.5: efficiency 0.9984, delay loss 0.1 %
+smallest value for r/w in [1.5, 10]: 0.9951 at r/w = 1.77

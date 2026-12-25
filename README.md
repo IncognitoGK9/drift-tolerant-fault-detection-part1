@@ -1,9 +1,11 @@
 # Drift-Tolerant Fault Detection — Part I: the price of tolerating drift
 
+> **Now one paper.** Parts I and II have been merged into "How Slow Is Too Slow? The Price of Tolerating Drift in Sequential Fault Detection." The experiments of the merged paper, with a table that links each result to its script, are in [`merged_paper/`](merged_paper). The text below describes the first part as it was before the merger. Its simulations of the law and the price are used in the merged paper; its real-data table is not.
+
 Code, fixed seeds and saved outputs for the paper
 
-> **Z. Ombiro, B. Shibwabo and A. M. A. Sayed, "How Slow Is Too Slow? I. The Price of Tolerating Drift in Sequential Fault Detection,"** submitted to *IEEE Transactions on Signal Processing*, 2026.
-> Strathmore University, Nairobi, Kenya. Corresponding author: Zablon Ombiro (zablon.ombiro@strathmore.edu).
+> **Z. Ombiro, B. Shibwabo and A. M. Abdelmoniem, "How Slow Is Too Slow? I. The Price of Tolerating Drift in Sequential Fault Detection,"** manuscript, 2026.
+> Strathmore University, Nairobi, Kenya; Queen Mary University of London, UK. Corresponding author: Zablon Ombiro (zablon.ombiro@strathmore.edu).
 
 Companion paper and code: **Part II** — level jumps, slow faults and adaptive references — https://github.com/IncognitoGK9/drift-tolerant-fault-detection-part2
 
@@ -21,8 +23,8 @@ A monitor watches a noisy signal (for example the daily performance index of a p
 | **Evidence geometry** (Lemma 1) | The normal path hardest to tell from the fault is V-shaped and starts drifting *before* the fault; the evidence after `k` steps is `E(k) ≥ ⅓ r_eff² k³` with the **effective rate** `r_eff = r − √(r w)` (not the naive margin `r − w`). | `sim/row1_final.py`, `sim/check_T3_templates.py` |
 | **Minimax delay law** (Thm 2) | Every admissible detector has worst-case delay at least `k* = (6 log γ / (I r_eff²))^{1/3}` (γ = false-alarm horizon, `I` = information per step). | `sim/run_rows23.py`, `sim/row2_post.py` |
 | **Price of tolerance** (Cor. 1) | Relative to a fixed-baseline detector the delay grows by `(1 − √(w/r))^{−2/3}` — 3.10 at `r = 1.5w`, 1.59 at `4w`. | `sim/sim_directed_scan.py` |
-| **Attaining the law without knowing `r` or `w`** (Thm 3) | A scan over least-favourable-pair templates (isotonic projections of kinked ramps) is admissible at every γ and attains `k*` up to the family's efficiency `η_F`. | `sim/run_rows23.py`, `sim/run_row3_resume.py`, `sim/null_check.py`, `sim/efficiency.py` |
-| **Real data** (Table II) | Faults injected into 30 photovoltaic and 50 wind-turbine streams: the effective-rate formula predicts the measured delay to within 2% on PV (ratio 0.98–1.01) where the margin formula is 12–49% off; on wind the measurements sit between the two. Failures are reported in the paper. | `realdata/real_test.py`, `realdata/analyse_real.py`, `realdata/analyse_q123.py` |
+| **Attaining the law** (Thm 3) | A scan over least-favourable-pair templates (isotonic projections of kinked ramps) is admissible at every γ and attains `k*` up to the family's efficiency `η_F`. | `sim/run_rows23.py`, `sim/run_row3_resume.py`, `sim/null_check.py`, `sim/efficiency.py` |
+| **Real data** (Table II) | Faults injected into 30 photovoltaic and 50 wind-turbine streams: at the high thresholds used, the measured delay follows the form of the effective-rate formula on PV (ratio 0.98–1.01); the same formula with the margin gives 1.12–1.49. This checks the formula and is not a validation of a monitor. On wind the measurements sit between the two. | `realdata/real_test.py`, `realdata/analyse_real.py`, `realdata/analyse_q123.py` |
 
 ## 3. Repository layout
 
@@ -105,9 +107,9 @@ Python 3.10+, `numpy`, `pandas`, `scipy`, `scikit-learn` (see `requirements.txt`
 
 ```bibtex
 @unpublished{ombiro2026howslowI,
-  author = {Ombiro, Zablon and Shibwabo, Bernard and Sayed, Ahmed M. A.},
+  author = {Ombiro, Zablon and Shibwabo, Bernard and Abdelmoniem, Ahmed M.},
   title  = {How Slow Is Too Slow? {I}. The Price of Tolerating Drift in Sequential Fault Detection},
-  note   = {Submitted to IEEE Transactions on Signal Processing},
+  note   = {Manuscript},
   year   = {2026}
 }
 ```

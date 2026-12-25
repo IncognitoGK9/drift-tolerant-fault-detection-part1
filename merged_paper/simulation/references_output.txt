@@ -1,0 +1,20 @@
+{'q': 2.0, 'w': np.float64(0.05), 'kstar': np.float64(40.0), 'xg': 3.457, 'alarm': 4.69, 'mean_delay': 39.581, 'fault3k': np.float64(12.039), 'Nbound': np.float64(49.949)}
+gated   cap  0.5: at alarm 1.33±0.01  at 3k* 1.33±0.01 (11%)  open 31.7  bound 24.97
+frozen  cap  0.5: at alarm 1.99±0.01  at 3k* 1.99±0.01 (17%)  open 39.6  bound 24.97
+capped  cap  0.5: at alarm 1.99±0.01  at 3k* 8.02±0.01 (67%)  open 120.0  bound 24.97
+gated   cap  0.1: at alarm 0.96±0.01  at 3k* 0.96±0.01 (8%)  open 31.7  bound 4.99
+frozen  cap  0.1: at alarm 1.50±0.01  at 3k* 1.50±0.01 (12%)  open 39.6  bound 4.99
+capped  cap  0.1: at alarm 1.50±0.01  at 3k* 7.31±0.01 (61%)  open 120.0  bound 4.99
+gated   cap 0.05: at alarm 0.41±0.01  at 3k* 0.41±0.01 (3%)  open 31.7  bound 2.50
+frozen  cap 0.05: at alarm 0.75±0.01  at 3k* 0.75±0.01 (6%)  open 39.6  bound 2.50
+capped  cap 0.05: at alarm 0.75±0.01  at 3k* 4.64±0.01 (39%)  open 120.0  bound 2.50
+{'q': 4.0, 'w': np.float64(0.015), 'kstar': np.float64(40.0), 'xg': 3.457, 'alarm': 4.69, 'mean_delay': 39.322, 'fault3k': np.float64(6.876), 'Nbound': np.float64(49.949)}
+gated   cap  0.5: at alarm 0.95±0.01  at 3k* 0.95±0.01 (14%)  open 31.0  bound 24.97
+frozen  cap  0.5: at alarm 1.46±0.01  at 3k* 1.46±0.01 (21%)  open 39.3  bound 24.97
+capped  cap  0.5: at alarm 1.46±0.01  at 3k* 5.43±0.01 (79%)  open 117.0  bound 24.97
+gated   cap  0.1: at alarm 0.75±0.01  at 3k* 0.75±0.01 (11%)  open 31.0  bound 4.99
+frozen  cap  0.1: at alarm 1.19±0.01  at 3k* 1.19±0.01 (17%)  open 39.3  bound 4.99
+capped  cap  0.1: at alarm 1.19±0.01  at 3k* 5.09±0.01 (74%)  open 117.0  bound 4.99
+gated   cap 0.05: at alarm 0.45±0.01  at 3k* 0.45±0.01 (7%)  open 31.0  bound 2.50
+frozen  cap 0.05: at alarm 0.76±0.01  at 3k* 0.76±0.01 (11%)  open 39.3  bound 2.50
+capped  cap 0.05: at alarm 0.76±0.01  at 3k* 4.02±0.01 (58%)  open 117.0  bound 2.50
