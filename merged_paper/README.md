@@ -1,6 +1,6 @@
 # The merged paper: which script gives which result
 
-> **Z. Ombiro, B. S. Kasamani and A. M. Abdelmoniem, "How Slow Is Too Slow? The Price of Tolerating Drift in Sequential Fault Detection,"** manuscript prepared for *IEEE Transactions on Signal Processing*, 2026.
+> **Z. Ombiro, A. M. Abdelmoniem and B. S. Kasamani, "How Slow Is Too Slow? The Price of Tolerating Drift in Sequential Fault Detection,"** manuscript prepared for *IEEE Transactions on Signal Processing*, 2026.
 
 The paper merges the two earlier parts. This folder holds the experiments made for the merged version. Some results come from the older folders of this repository and of [part 2](https://github.com/IncognitoGK9/drift-tolerant-fault-detection-part2).
 
