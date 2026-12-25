@@ -1,4 +1,4 @@
-"""Directed (least-favourable-pair) scan vs the law of the price of tolerance (Paper 3a, experiment A0).
+"""Directed (least-favourable-pair) scan vs the law of the price of tolerance.
 Same streams as sim_scan_rate_free.py (sigma=1; w set so that k*=40 at u=15; history H=1024 before the onset;
 drift arm: transformed slopes w then w-r; flat arm: slopes 0 then -r).
 Test: at each time e, for each template (j, kappa) the direction v = m - Pi_C m, where m is the least favourable

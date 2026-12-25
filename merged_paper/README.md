@@ -16,6 +16,7 @@ The paper merges the two earlier parts. This folder holds the experiments made f
 | Level jumps | part 2, `sim/sim_band_scan.py` | part 2, `sim/band_scan.csv` |
 | Gated, frozen and ungated references | `simulation/references.py` | `simulation/references_output.txt` |
 | Table III and supplementary photovoltaic tables | `photovoltaic/pv_experiment.py`, `summarise_pv.py` | `photovoltaic/pv_runs.csv.gz`, `pv_tables.txt` |
+| Daily input of `pv_experiment.py` | `photovoltaic/preparation/`, steps 1 to 3 | not redistributed (see below) |
 | Predicted and observed days | `photovoltaic/predict_days.py` | `photovoltaic/predict_days_output.txt` |
 
 The settings are in `PROTOCOL.md`.
@@ -34,9 +35,30 @@ With the saved noise runs, `run_all.sh` reproduces the saved outputs exactly. To
 
 Columns of the saved delays: `further_detectors_delay.txt` has r/w, then mean delay (standard error) for the 7 slope windows, the 20 adaptive charts (weight by weight), the likelihood ratio and the trend scan. `high_thresholds.txt` has the threshold, r/w and w, then mean delay, standard error and share without alarm for the scan with known shape, the 12-shape scan, the trend scan, the two-block scan and the untuned adaptive chart.
 
-## Input of `pv_experiment.py`
-The streams are not redistributed here. `DATA_DIR` must hold:
-- `clean_<stream>.csv.gz`, one row per day: `log_level` (log of the index, outage days empty), `outage` (True or False), `segment` (number of the stretch between level jumps);
-- `envelope_by_stream.csv`, one row per stream: `stream`, `train_days` (60 % of the valid days), `noise_longrun_pct`, `rho_minus_pct_per_month`, `rho_plus_pct_per_month`. The values of the four arrays are in `photovoltaic/pv_arrays.csv`.
+## Preparing the solar data
 
-Index of the four arrays (AS11, AS13, AS14, AS33): measured daily energy over the daily energy from a pvlib chain with the site's measured irradiance, air temperature and wind. Index of the other streams: daily energy over plane-of-array insolation. Sources: DKA Solar Centre (https://dkasolarcentre.com.au) and NREL PVDAQ, system 2107 (https://openei.org/wiki/PVDAQ).
+The raw data belong to their providers and are not copied here. They are free to download: DKA Solar Centre (https://dkasolarcentre.com.au) for the four arrays in Alice Springs and the three at Yulara, and NREL PVDAQ, system 2107 (https://openei.org/wiki/PVDAQ). The file names and MD5 sums of the versions used are in `photovoltaic/preparation/RAW_DATA_MD5.txt`. The providers may since have added data to their files.
+
+```bash
+pip install pvlib
+cd photovoltaic/preparation
+export OUT=/path/to/work DATA_DIR=/path/to/streams
+for a in AS11 AS13 AS14 AS33; do RAW_ALICE=/path/to/alice python3 1_performance_model.py $a; done
+RAW_YULARA=/path/to/yulara RAW_PVDAQ=/path/to/pvdaq python3 2_daily_index.py
+python3 3_clean_and_envelope.py
+cd .. && python3 pv_experiment.py
+```
+
+| Step | What it does |
+|---|---|
+| 1 | Four arrays in Alice Springs: measured daily energy and the energy that a pvlib model predicts from the weather |
+| 2 | Further streams: daily energy over plane-of-array insolation |
+| 3 | All streams: index, outage days, level jumps, noise level and envelope |
+
+From the raw files listed, these steps and `pv_experiment.py` give the same alarm days, tables and predicted days as the saved outputs (checked with pvlib 0.16.2, pandas 3.1.2 for steps 1 and 3, pandas 2.3.3 for step 2).
+
+**Which streams are used.** Step 3 gives 30 streams: the 4 arrays in Alice Springs and 26 further ones. In three inverters (02, 06, 07) no run of 365 days fits after the training period, so the paper reports 23 further streams. Inverter 15 is not used, because its power column has a different name in the source file. With it, the average alarm shares of the further streams (training thresholds) change by at most 0.03.
+
+**Files read by `pv_experiment.py`** (folder `DATA_DIR`):
+- `clean_<stream>.csv.gz`, one row per day: `outage` (True or False), `log_level` (log of the index, outage days empty), `segment` (number of the stretch between level jumps);
+- `envelope_by_stream.csv`, one row per stream: `stream`, `train_days` (60 % of the valid days), `noise_longrun_pct`, `rho_minus_pct_per_month`, `rho_plus_pct_per_month`. The values of the four arrays are also in `photovoltaic/pv_arrays.csv`.

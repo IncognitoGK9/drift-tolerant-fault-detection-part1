@@ -1,5 +1,5 @@
-"""Faults in physical units on photovoltaic streams (Section VIII-B and the supplementary tables). Protocol: ../PROTOCOL.md, E8 and E11.
-Input folder DATA_DIR: envelope_by_stream.csv and one clean_<stream>.csv.gz per stream (format: README.md).
+"""Faults in physical units on photovoltaic streams (Section VIII-B and the supplementary tables). Protocol: ../PROTOCOL.md, section 4.
+Input folder DATA_DIR: envelope_by_stream.csv and one clean_<stream>.csv.gz per stream (made by preparation/).
 share = 0: threshold = largest training value; share = s > 0: threshold = (1 - s) quantile of the largest values of the
 no-fault runs of the same stream that do not overlap the tested run.
 Usage: DATA_DIR=/path/to/streams python3 pv_experiment.py   ->  pv_runs.csv.gz"""
