@@ -57,7 +57,7 @@ cd .. && python3 pv_experiment.py
 
 From the raw files listed, these steps and `pv_experiment.py` give the same alarm days, tables and predicted days as the saved outputs (checked with pvlib 0.16.2, pandas 3.1.2 for steps 1 and 3, pandas 2.3.3 for step 2).
 
-**Which streams are used.** Step 3 gives 30 streams: the 4 arrays in Alice Springs and 26 further ones. In three inverters (02, 06, 07) no run of 365 days fits after the training period, so the paper reports 23 further streams. Inverter 15 is not used, because its power column has a different name in the source file. With it, the average alarm shares of the further streams (training thresholds) change by at most 0.03.
+**Which streams are used.** Step 3 gives 31 streams: the 4 arrays in Alice Springs and 27 further ones. In three inverters (02, 06, 07) no run of 365 days fits after the training period, so the paper reports 24 further streams.
 
 **Files read by `pv_experiment.py`** (folder `DATA_DIR`):
 - `clean_<stream>.csv.gz`, one row per day: `outage` (True or False), `log_level` (log of the index, outage days empty), `segment` (number of the stretch between level jumps);

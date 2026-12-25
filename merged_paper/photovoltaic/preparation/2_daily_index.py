@@ -1,7 +1,7 @@
 """Step 2, the further streams (3 arrays at Yulara, inverters of PVDAQ system 2107): daily energy over plane-of-array
 insolation, without a performance model.
 
-Inverter 15 of system 2107 is not used: its power column has a different name in the source file ("ac_power_iinv").
+The power column of inverter 15 of system 2107 has a different name in the source file ("ac_power_iinv"); both names are read.
 
 Usage: RAW_YULARA=/path/to/raw RAW_PVDAQ=/path/to/raw OUT=/path/to/work python3 2_daily_index.py
 Output: $OUT/index_<stream>.csv with coverage, bad_irradiance and perf_index, one row per day."""
@@ -39,7 +39,7 @@ for name, f in YULARA.items():
 R = os.environ["RAW_PVDAQ"]
 irr = pd.read_csv(os.path.join(R, "2107_irradiance_data.csv"), parse_dates=["measured_on"]).set_index("measured_on"); irr.columns = ["g"]
 el = pd.read_csv(os.path.join(R, "2107_electrical_data.csv"), parse_dates=["measured_on"], low_memory=False, on_bad_lines="skip",
-                 usecols=lambda c: c == "measured_on" or "_ac_power_inv_" in c)
+                 usecols=lambda c: c == "measured_on" or "_ac_power_" in c)
 el = el.drop_duplicates("measured_on").set_index("measured_on").sort_index().apply(pd.to_numeric, errors="coerce").astype("float32")
 grid = pd.date_range(el.index.min().floor("5min"), el.index.max().ceil("5min"), freq="5min"); el = el.reindex(grid)
 g = irr[~irr.index.duplicated()].reindex(grid)["g"]; g = g.where((g > -20) & (g < 1600))

@@ -24,5 +24,5 @@ print("\nSupplementary table, four arrays, thresholds from the training period: 
 m, lo, hi, md = s.mean(), s.min(), s.max(), med(tr)
 for f in F:
     print(f"{f:14s}", *[f"{m[c, f]:.2f} ({lo[c, f]:.2f}-{hi[c, f]:.2f})/{md.get((c, f), float('nan')):.0f}".rjust(22) for c in C])
-print("\nSupplementary table, 23 further streams, thresholds from the training period")
+print("\nSupplementary table, 24 further streams, thresholds from the training period")
 print(share(d[(d.group == "index") & (d.share == 0)]).mean().unstack("det").loc[F, C].round(2).to_string())

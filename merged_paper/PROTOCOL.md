@@ -16,7 +16,7 @@ The 12-shape scan on 2,000 runs each of: constant path; path rising at w = 0.050
 Tracker gain 0.1; speed caps 0.5, 0.1 and 0.05; alarm level 4.69; gate level = 99 % quantile of the scan on pure noise; 1,000 runs. Compared: gated, frozen at the alarm, not gated. The paper shows caps 0.5 and 0.05.
 
 ## 4. Photovoltaic streams (Table III and supplementary tables, `photovoltaic/`)
-- Streams: four arrays in Alice Springs (measured energy divided by the energy that a pvlib model predicts from the weather) and 23 further streams on energy over insolation. Outage days are removed. A day on which the index is below half of its expected value also counts as an outage.
+- Streams: four arrays in Alice Springs (measured energy divided by the energy that a pvlib model predicts from the weather) and 24 further streams on energy over insolation. Outage days are removed. A day on which the index is below half of its expected value also counts as an outage.
 - First 60 % of each stream: long-run noise level, envelope (1st and 99th percentiles of 90-day slopes; narrower envelope: 10th and 90th), thresholds. Then frozen.
 - Last 40 %: runs of 365 days with onsets every 30 valid days. Faults: ramps of 2 and 5 % per year and 0.05, 0.1, 0.2 and 0.5 % per day; steps of 3, 5 and 10 %; no fault; and a ramp of 0.01 % per year as a check (it must not change the alarm share, and it does not).
 - Thresholds: (a) the largest value in the training period; (b) the 90 % quantile of the largest values of those no-fault runs of the same stream that do not overlap the tested run.
