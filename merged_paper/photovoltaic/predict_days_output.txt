@@ -1,4 +1,0 @@
-AS11: threshold 22.7, constant level 45 days, least favourable base 60 days, observed median 41 days, noise share of the width 0.19
-AS13: threshold 15.3, constant level 59 days, least favourable base 171 days, observed median 55 days, noise share of the width 0.12
-AS14: threshold 24.1, constant level 49 days, least favourable base 59 days, observed median 47 days, noise share of the width 0.22
-AS33: threshold 7.2, constant level 20 days, least favourable base 25 days, observed median 17 days, noise share of the width 0.21

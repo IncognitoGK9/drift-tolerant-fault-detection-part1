@@ -1,9 +1,0 @@
-1254da5b5dfc1c4a15a25921a70dc725  106-Site_DKA-M5_C-Phase.csv
-31d26355e7c945ba0148f5a310e11581  92-Site_DKA-M6_B-Phase.csv
-b47f280e9d653ceb02c60851c92b60d9  90-Site_DKA-M3_A-Phase.csv
-e8760c922eade663fc3c668352328c7c  52-Site_DKA-M16_C-Phase.csv
-c3e08964c238bad9884edbb914c08dbb  5-Site_DG-PV1-DB-DG-M1A.csv
-9bebdf365b4fe7d84bb8ce5cc73f3ca3  10-Site_SS-PV1-DB-SS-1A.csv
-6178418fca17ff3896441c322775fe38  11-Site_LD-PV1-DB-LD-1A.csv
-82367550db0aebb87fa60fc7535fd591  2107_electrical_data.csv
-9d4fe945687c41663a157014c430270a  2107_irradiance_data.csv

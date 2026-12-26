@@ -1,9 +1,0 @@
-formula threshold 6.10; exact thresholds [4.69 4.67 4.53 1.61]
-shape known, exact thresholds {'1.1': 4.64, '1.25': 4.61, '1.5': 4.57, '2': 4.54, '4': 4.48, '10': 4.42}
-constant in cone coordinates (worst path)  share of runs with an alarm: exact threshold 0.500, formula threshold 0.0005
-rising at w                                share of runs with an alarm: exact threshold 0.129, formula threshold 0.0005
-switching speeds                           share of runs with an alarm: exact threshold 0.277, formula threshold 0.0010
-uniform noise                              share of runs with an alarm: exact threshold 0.114, formula threshold 0.0000
-t noise, 5 degrees of freedom              share of runs with an alarm: exact threshold 1.000, formula threshold 0.9970
-autoregressive 0.3, no correction          share of runs with an alarm: exact threshold 1.000, formula threshold 0.3645
-autoregressive 0.3, long-run variance      share of runs with an alarm: exact threshold 0.164, formula threshold 0.0000

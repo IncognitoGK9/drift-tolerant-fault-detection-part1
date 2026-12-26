@@ -1,6 +1,6 @@
 # Drift-Tolerant Fault Detection — Part I: the price of tolerating drift
 
-> **Now one paper.** Parts I and II have been merged into "How Slow Is Too Slow? The Price of Tolerating Drift in Sequential Fault Detection." The experiments of the merged paper, with a table that links each result to its script, are in [`merged_paper/`](merged_paper). The text below describes the first part as it was before the merger. Its simulations of the law and the price are used in the merged paper; its real-data table is not.
+> **Merged version.** Parts I and II were later merged into one paper. Its code and results are in a separate repository: https://github.com/IncognitoGK9/drift-tolerant-fault-detection. This repository belongs to the original part and is kept as it was.
 
 Code, fixed seeds and saved outputs for the paper
 

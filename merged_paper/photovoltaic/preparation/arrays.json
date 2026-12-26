@@ -1,7 +1,0 @@
-{
- "location": {"lat": -23.7618, "lon": 133.8748, "alt": 546, "tz": "Australia/Darwin"},
- "AS11": {"raw": "106-Site_DKA-M5_C-Phase.csv", "panels": "BP Solar BP 3165N, polycrystalline", "nameplate_kw": 4.95, "tilt": 20, "azimuth": 0, "calibration": ["2009-01-01", "2010-12-31"]},
- "AS13": {"raw": "92-Site_DKA-M6_B-Phase.csv", "panels": "Trina TSM-175DC01, monocrystalline", "nameplate_kw": 5.25, "tilt": 20, "azimuth": 0, "calibration": ["2009-01-01", "2010-12-31"]},
- "AS14": {"raw": "90-Site_DKA-M3_A-Phase.csv", "panels": "Kyocera KD135GX-LP, polycrystalline", "nameplate_kw": 5.4, "tilt": 20, "azimuth": 0, "calibration": ["2009-01-01", "2010-12-31"]},
- "AS33": {"raw": "52-Site_DKA-M16_C-Phase.csv", "panels": "REC, polycrystalline", "nameplate_kw": 5.5, "tilt": 20, "azimuth": 0, "calibration": ["2013-01-01", "2014-12-31"]}
-}
